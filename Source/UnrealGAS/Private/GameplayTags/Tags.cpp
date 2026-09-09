@@ -13,6 +13,7 @@ namespace Tags
 
 	namespace Events
 	{
+		UE_DEFINE_GAMEPLAY_TAG_COMMENT(KillScored, "Tags.Events.KillScored", "Tag for the KillScoredEvent");
 		namespace Enemy
 		{
 			UE_DEFINE_GAMEPLAY_TAG_COMMENT(HitReact, "Tags.Events.Enemy.HitReact", "Tag for enemy hit react event");

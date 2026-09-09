@@ -7,6 +7,12 @@
 #include "GameFramework/Character.h"
 #include "BaseCharacter.generated.h"
 
+namespace PlayerTags
+{
+	extern UNREALGAS_API const FName Player;
+}
+
+
 struct FOnAttributeChangeData;
 class UAttributeSet;
 class UGameplayEffect;
@@ -58,5 +64,5 @@ private:
 	TSubclassOf<UGameplayEffect> ResetAttributesEffect;
 
 	UPROPERTY(BlueprintReadOnly, meta = (AllowPrivateAccess = "true"), Replicated)
-	bool bAlive;
+	bool bAlive = true;
 };

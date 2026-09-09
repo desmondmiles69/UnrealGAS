@@ -3,6 +3,8 @@
 
 #include "Characters/Enemy/EnemyCharacter.h"
 
+#include "AIController.h"
+#include "AIController.h"
 #include "AbilitySystem/CustomAbilitySystemComponent.h"
 #include "AbilitySystem/CustomAttributeSet.h"
 
@@ -44,6 +46,18 @@ void AEnemyCharacter::BeginPlay()
 	}
 
 	GetAbilitySystemComponent()->GetGameplayAttributeValueChangeDelegate(attributeSet->GetHealthAttribute()).AddUObject(this, &ThisClass::OnHealthChanged);
+}
+
+void AEnemyCharacter::HandleDeath()
+{
+	Super::HandleDeath();
+
+	AAIController* AIController = GetController<AAIController>();
+	if(!IsValid(AIController))
+	{
+		return;
+	}
+	AIController->StopMovement();
 }
 
 UAbilitySystemComponent* AEnemyCharacter::GetAbilitySystemComponent() const

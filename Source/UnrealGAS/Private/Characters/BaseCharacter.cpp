@@ -7,6 +7,11 @@
 #include "AbilitySystem/CustomAttributeSet.h"
 #include "Net/UnrealNetwork.h"
 
+namespace PlayerTags
+{
+	const FName Player = FName("Player");
+}
+
 // Sets default values
 ABaseCharacter::ABaseCharacter()
 {
@@ -52,11 +57,6 @@ void ABaseCharacter::InitilizeAttributes() const
 void ABaseCharacter::ResetAttributes()
 {
 	checkf(IsValid(ResetAttributesEffect), TEXT("ResetAttributesEffect is not set"));
-
-	// if(!HasAuthority())
-	// {
-	// 	return;
-	// }
 
 	FGameplayEffectContextHandle effectContextHandle = GetAbilitySystemComponent()->MakeEffectContext();
 	FGameplayEffectSpecHandle effectSpecHandle = GetAbilitySystemComponent()->MakeOutgoingSpec(ResetAttributesEffect, 1.f, effectContextHandle);

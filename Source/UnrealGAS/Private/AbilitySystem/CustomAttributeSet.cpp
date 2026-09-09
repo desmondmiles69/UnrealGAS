@@ -3,6 +3,9 @@
 
 #include "AbilitySystem/CustomAttributeSet.h"
 
+#include "AbilitySystemBlueprintLibrary.h"
+#include "GameplayEffectExtension.h"
+#include "GameplayTags/Tags.h"
 #include "Net/UnrealNetwork.h"
 
 void UCustomAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
@@ -21,9 +24,18 @@ void UCustomAttributeSet::PostGameplayEffectExecute(const FGameplayEffectModCall
 {
 	Super::PostGameplayEffectExecute(Data);
 
+	if (Data.EvaluatedData.Attribute == GetHealthAttribute() && GetHealth() <= 0.f)
+	{
+		FGameplayEventData Payload;
+		Payload.Instigator = Data.Target.GetAvatarActor();
+		UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(Data.EffectSpec.GetEffectContext().GetInstigator(), Tags::Events::KillScored, Payload);
+	}
 	
-	
-	PostAttributesInitilized();
+	if(!bAttributesInitilized)
+	{
+		bAttributesInitilized = true;
+		OnAttributesInitilized.Broadcast();
+	}
 }
 
 void UCustomAttributeSet::OnRep_AttributesInitilized()
@@ -56,9 +68,5 @@ void UCustomAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& oldValue)
 
 void UCustomAttributeSet::PostAttributesInitilized()
 {
-	if(!bAttributesInitilized)
-	{
-		bAttributesInitilized = true;
-		OnAttributesInitilized.Broadcast();
-	}
+
 }

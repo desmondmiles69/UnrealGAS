@@ -41,6 +41,8 @@ APlayerCharacter::APlayerCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+
+	Tags.Add(PlayerTags::Player);
 }
 
 UAbilitySystemComponent* APlayerCharacter::GetAbilitySystemComponent() const

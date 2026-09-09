@@ -16,11 +16,22 @@ class UNREALGAS_API AEnemyCharacter : public ABaseCharacter
 public:
 	AEnemyCharacter();
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="AI")
+	float AcceptanceRadius = 500.f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="AI")
+	float MinAttackDelay = 0.1f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="AI")
+	float MaxAttackDelay = 0.5f;
+
 protected:
 	virtual void BeginPlay() override;
-
+	virtual void HandleDeath() override;
+	
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	virtual UAttributeSet* GetAttributeSet() const override;
+
 
 private:
 	UPROPERTY(VisibleAnywhere, Category="Components")
