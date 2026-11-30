@@ -44,6 +44,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	virtual void ResetAttributes();
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void RotateToTarget(AActor* RotateTarget);
 	 
 protected:
 	virtual void GiveStartupAbilities();
